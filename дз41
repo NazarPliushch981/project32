@@ -1,0 +1,80 @@
+#include <iostream>
+#include <cstring>
+
+using namespace std;
+
+class String {
+private:
+    char* str;   // вказівник на символи
+    int length;  // довжина рядка
+
+public:
+    // Конструктор
+    String() {
+        str = new char[1];
+        str[0] = '\0';
+        length = 0;
+    }
+
+    // Конструктор з параметром
+    String(const char* s) {
+        length = strlen(s);
+        str = new char[length + 1];
+        strcpy(str, s);
+    }
+
+    // Конструктор копіювання
+    String(const String& other) {
+        length = other.length;
+        str = new char[length + 1];
+        strcpy(str, other.str);
+    }
+
+    // Деструктор
+    ~String() {
+        delete[] str;
+    }
+
+    // поверння рядка
+    int size() const {
+        return length;
+    }
+
+    //  повертає рядок
+    char* getStr() const {
+        return str;
+    }
+
+    //повертає рядок (const)
+    const char* c_str() const {
+        return str;
+    }
+
+    // перевантаження оператора
+    String operator+(const String& other) {
+        String temp;
+        temp.length = length + other.length;
+        temp.str = new char[temp.length + 1];
+
+        strcpy(temp.str, str);       //перший рядок
+        strcat(temp.str, other.str); //другий рядок
+
+        return temp;
+    }
+};
+
+int main() {
+    String s1("Привіт");
+    String s2(" світ");
+
+    // разом
+    String s3 = s1 + s2;
+
+    cout << "s1: " << s1.c_str() << endl;
+    cout << "s2: " << s2.c_str() << endl;
+    cout << "s3 = s1 + s2: " << s3.c_str() << endl;
+
+    cout << "Довжина s3: " << s3.size() << endl;
+
+    return 0;
+}
